@@ -1,0 +1,28 @@
+---
+title: I wired Claude Code into Jira, Sentry and Slack. Here's what changed.
+summary: Most teams use AI as a smarter autocomplete. I wanted to see what happens when the agent can see everything an engineer sees.
+category: AI & engineering
+number: No. 01
+date: "2026-12-14"
+draft: true
+---
+
+For the past <Ph>[N months]</Ph> our team has run Claude Code with live access to Jira, Bitbucket, Mixpanel, Sentry and Slack. It reads the ticket, checks the error, opens the PR, and a second agent reviews that PR against the ticket's acceptance criteria before a human ever looks at it.
+
+This is what changed, what didn't, and what I'd tell any engineering leader thinking about doing the same.
+
+## The setup
+
+1. **Context in:** tickets from Jira, errors from Sentry, usage from Mixpanel.
+2. **Work out:** branches, PRs and descriptions in Bitbucket.
+3. **Review:** an AI reviewer checks each PR against acceptance criteria.
+4. **Proof:** skills that record test demos and screenshots for every PR.
+5. **Health:** release and production checks posted to Slack.
+
+<Pullquote>“The biggest gain wasn't faster code. It was fewer round-trips between *done* and actually done.”</Pullquote>
+
+## What the numbers say
+
+PR output went up <Ph>[2x or 3x, and what you measured]</Ph>. Review time <Ph>[before → after]</Ph>. <Ph>[One surprising failure mode]</Ph>.
+
+*Sample draft to show the layout. Your real essay replaces it.*

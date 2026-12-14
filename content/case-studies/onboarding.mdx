@@ -1,0 +1,45 @@
+---
+title: Rebuilding client onboarding into a revenue engine
+summary: Direct clients bring in most of the revenue, yet only one in ten finished signing up. I led the redesign that tripled completion.
+company: 360dialog
+category: Product and growth
+result: Completion 11% → 34%
+role: Frontend architect and tech lead
+team: FE team of 5, Product, Design, Backend, Docs
+year: ""
+order: 1
+draft: false
+---
+
+## 1. The problem
+
+Self-serve clients had to hop between separate steps and tools to connect their WhatsApp Business number. Each hand-off lost people. Only 11% of those who started onboarding finished, and direct clients bring in <Ph>[70%+ of revenue: confirm wording]</Ph>.
+
+## 2. My role
+
+I wrote the Integrated Onboarding RFC, set direction across frontend and backend, led the build, and owned the funnel tracking that proved the result.
+
+<Pullquote>“Every drop-off was revenue we had already paid to acquire.”</Pullquote>
+
+## 3. Decisions and trade-offs
+
+- **One integrated flow instead of patching each step.** Slower to start and it needed buy-in through an RFC, but it removed the hand-offs where most people dropped. <Ph>[add what you gave up]</Ph>
+- **Ship the connect button as a package.** It became the `360dialog-connect-button` npm package, so Product and Docs reuse it instead of rebuilding it.
+- **Measure every step before launch.** Mixpanel events on each step showed where people dropped and agreed what success meant. <Ph>[staged rollout or A/B test?]</Ph>
+
+## 4. Team and stakeholders
+
+Frontend team of 5, plus Product, Design, Backend and Docs <Ph>[confirm who]</Ph>. My job was to align everyone on one plan, unblock other teams with PRs and tickets in their code, and keep leadership updated on the numbers.
+
+## 5. The outcome
+
+<Stats>
+  <Stat value="34%" label="completion, up from 11%" />
+  <Stat value="10 min" label={<>to onboard, from <Ph>[2h+ or 30 min]</Ph></>} />
+</Stats>
+
+The connect-button package is now reused across teams. <Ph>[Revenue or support-ticket impact, if you can share it]</Ph>
+
+## What I'd do differently
+
+<Ph>[One honest lesson. Senior readers trust case studies that include one.]</Ph>

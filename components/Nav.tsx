@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { site } from "@/site.config";
 
 const links = [
@@ -13,6 +14,17 @@ const links = [
 
 export function Nav({ month }: { month: string }) {
   const path = usePathname();
+  const [open, setOpen] = useState(false);
+
+  // Close the menu after navigating, and on Escape.
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header className="w masthead">
       <div className="masthead-top">
@@ -20,7 +32,19 @@ export function Nav({ month }: { month: string }) {
           <span className="ser logo-first">Israel</span>
           <span className="logo-last">Chukwuemeka</span>
         </Link>
-        <nav aria-label="Main" className="nav">
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="main-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="nav-toggle-bar" />
+          <span className="nav-toggle-bar" />
+          <span className="nav-toggle-bar" />
+        </button>
+        <nav id="main-nav" aria-label="Main" className={open ? "nav open" : "nav"}>
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={path?.startsWith(l.href) ? "active" : undefined}>
               {l.label}

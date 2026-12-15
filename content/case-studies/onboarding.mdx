@@ -1,0 +1,46 @@
+---
+title: Rebuilding client onboarding into a revenue engine
+summary: Direct clients bring in 70% of 360dialog's revenue, yet only one in ten finished signing up. I led the redesign that tripled completion.
+company: 360dialog
+category: Product and growth
+result: Completion 11% → 34% · $500K → $1.4M
+role: Frontend architect and tech lead
+team: Frontend team of 5, with Product, Design and Backend
+year: "Built in one quarter"
+order: 1
+draft: false
+---
+
+## 1. The problem
+
+Getting set up to connect a WhatsApp Business number wasn't something most people could finish alone. Partners needed about two hours of hands-on guidance from a dedicated person, and anyone without that help was likely to drop. Only 11% of those who started onboarding finished, and direct clients make up 70% of 360dialog's total revenue.
+
+## 2. My role
+
+I wrote the Integrated Onboarding RFC, set direction across frontend and backend, and led the frontend build. We shipped the first version in a single quarter.
+
+<Pullquote>“Every drop-off was revenue we had already paid to acquire.”</Pullquote>
+
+## 3. Decisions and trade-offs
+
+- **Ship fast as a separate app, then fold it in.** We rolled out in stages. The first version was a standalone onboarding app that redirected partners into the main hub when they finished. It got us live quickly, but the jump between two apps added friction. After three to six months we moved onboarding into the hub itself.
+- **One guided path that tests the whole product.** A new partner now lands on a Getting Started page and completes the entire flow in one place: choosing billing terms, adding a payment method, setting up their partner details, and creating a first channel. By the end they have exercised the full workflow, not just filled in a form.
+- **Ship the connect button as a package.** It became the `360dialog-connect-button` npm package, so Product and Docs reuse it instead of rebuilding it.
+
+## 4. Team and stakeholders
+
+A frontend team of 5, working with Product, Design and the Hub backend team. My job was to align everyone on one plan through the RFC and unblock other teams with PRs and tickets in their code.
+
+## 5. The outcome
+
+<Stats>
+  <Stat value="34%" label="completion, up from 11%" />
+  <Stat value="$1.4M" label="revenue, up from $500K year on year after launch" />
+  <Stat value="10 min" label="to self-onboard, down from about 2 hours of guided setup" />
+</Stats>
+
+Year on year, revenue grew from $500K to $1.4M after the redesigned app launched. Partners who used to need a dedicated person to walk them through setup now onboard themselves, and the connect-button package is reused across teams.
+
+## What's still open
+
+One part of the flow still feels clunky. To onboard a channel, a partner is signed in to their client account in a small pop-up window, automatically but in a separate session. It would be smoother to onboard the channel inside the same session, but today only client accounts can onboard a channel, so that needs a change in the account model first. We are still working out the best way to do it. It's a good reminder that the hardest UX problems are often permission and data-model problems in disguise.

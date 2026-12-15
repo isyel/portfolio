@@ -1,0 +1,55 @@
+---
+title: The Staff Engineer's real job is making other teams faster
+summary: The most valuable code I've written at 360dialog isn't in my team's features. It's the components, packages and workflows other teams build on.
+category: Leadership
+number: No. 01
+date: "2026-12-01"
+draft: false
+---
+
+There is a version of seniority that looks like this: you take the hardest ticket, you write the cleverest code, and you ship it faster than anyone else. It works for a while. It even gets you promoted, up to a point.
+
+Then it stops working, because there is a ceiling on how much one person can build. The move from senior to Staff is the move from "how much can I ship?" to "how much faster can everyone else ship because of what I built?"
+
+I've been making that move at 360dialog over the last few years. These are the pieces of work that taught me what it actually means.
+
+## Build things other teams want to use
+
+Early on I helped build a shared component library for our frontend. It started as a way to stop our own team rebuilding the same buttons and forms. Today it's used by two teams: ours and the team behind 360pilot.
+
+The second team is the point. A component library only your team uses is a convenience. One that another team chooses to adopt is leverage: every improvement you make shows up in products you never touched.
+
+## Turn one-off work into packages
+
+When we redesigned onboarding, part of the job was a button that lets a business connect its WhatsApp number to 360dialog. The easy path was to build it inside our app and move on.
+
+Instead, I proposed turning it into a package through an RFC: the `360dialog-connect-button` on npm. It took more upfront thought about the API. But Product and Docs now use it directly, instead of each rebuilding their own version and each getting it slightly wrong.
+
+The payments work went the same way. The Adyen payment frontend had to work in the client hub, the partner hub and the web management app, so we built it as one modular piece rather than three copies. The 360pilot app adopted it too, and when we moved to a monorepo, it moved with us. It now runs in four apps.
+
+None of that shows up as "features I shipped". All of it shows up in how fast other teams ship.
+
+## Write it down before you build it
+
+RFCs are the least glamorous tool a Staff engineer has, and probably the most powerful. Writing a proposal forces you to be clear about the problem, the options and the trade-offs. It gives people who don't speak up in meetings a way to shape the decision. And it leaves a record, so the next person doesn't have to reverse-engineer why things are the way they are.
+
+The Integrated Onboarding RFC and the connect-button RFC each saved more time in avoided arguments and rework than they cost to write.
+
+## Fix it where it lives
+
+A lot of Staff work happens in code you don't own. When another team is blocked on something I understand well, the fastest path is often a well-scoped PR or ticket in their codebase, not a meeting about it. Done with respect for their conventions, that builds trust. Done carelessly, it burns it. The difference is whether you treat their codebase as yours to borrow or theirs to improve.
+
+## Multiply the team with automation
+
+The most leveraged thing I've done recently isn't a component at all. It's the AI workflow I set up for our team: Claude Code wired into Jira, Bitbucket, Sentry, Mixpanel and Slack, with AI review and approval against acceptance criteria, recorded demos on every PR and a production health check skill.
+
+PR output is up 3x since we introduced it, and we went from releasing twice a week to at least three times a day. I didn't write 3x more code. I changed the system everyone else works in.
+
+## What I'd tell someone making the same move
+
+- **Measure yourself by other teams' speed**, not your own commit count.
+- **Look for the second user.** If only your team would use it, it's a feature. If another team would adopt it, it's leverage.
+- **Write the RFC.** It's slower this week and faster every week after.
+- **Automate the boring parts of the process**, so people spend their time on judgment.
+
+The title says Staff Engineer. The job is making everyone around you faster.

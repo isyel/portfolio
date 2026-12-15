@@ -1,0 +1,58 @@
+---
+title: I wired Claude Code into Jira, Sentry and Slack. Here's what changed.
+summary: Most teams use AI as a smarter autocomplete. I wanted to see what happens when the agent can see everything an engineer sees.
+category: AI & engineering
+number: No. 03
+date: "2026-12-15"
+draft: false
+---
+
+Most engineering teams I talk to use AI the same way: a chat window on one side, the editor on the other, and an engineer copying context between them. It helps. But the engineer is still the glue. They read the ticket, dig through the error, check the analytics, write the code, write the PR description, take the screenshots and chase the review.
+
+At 360dialog I wanted to know what happens when you stop being the glue. So I connected Claude Code to the tools our frontend team already lives in: Jira, Bitbucket, Mixpanel, Sentry and Slack. This is what that looks like, what changed, and what I would tell any engineering leader thinking about doing the same.
+
+## The problem with "AI as autocomplete"
+
+A feature ticket rarely fails because someone can't write the code. It fails in the gaps around the code:
+
+- The acceptance criteria were in the ticket, but nobody checked them against the PR.
+- The bug was in Sentry, but the stack trace never made it into the conversation.
+- The change worked locally, but nobody recorded proof that it did.
+- The reviewer had to rebuild all of that context before they could say anything useful.
+
+Autocomplete makes the typing faster. It does nothing for the gaps, and the gaps are where most of the time goes.
+
+## The setup
+
+The workflow has five parts. None of them are exotic; the value comes from wiring them together.
+
+1. **Context in.** The agent reads the Jira ticket, including its acceptance criteria. If the work touches an error, it pulls the issue from Sentry. If it touches a funnel, it can check the events in Mixpanel.
+2. **Work out.** It creates the branch, writes the change and opens the pull request in Bitbucket, with a description written from the ticket rather than from memory.
+3. **Review against the ticket.** An AI reviewer checks the PR against the ticket's acceptance criteria, line by line, flags what is missing and approves when the criteria are met. The engineer who built the feature stays accountable for it all the way to production.
+4. **Proof.** Skills record a short test demo and screenshots for every PR, so reviewers can see the change working before they open the code.
+5. **Health.** Release-candidate checks and a production health test skill verify each change and its impact, and post the results to Slack.
+
+<Pullquote>“The biggest gain wasn't faster code. It was fewer round-trips between *done* and actually done.”</Pullquote>
+
+## What changed
+
+The most visible change was output. PR output is up 3x since we introduced AI, and we went from releasing twice a week to at least three releases a day. Nobody waits for a release train any more: each engineer owns their feature from the first commit to the production deployment.
+
+But the change I care about more is quieter: reviews got shorter, because the reviewer no longer has to reconstruct the context. The ticket, the criteria, the demo and the AI's first-pass review are all already in the PR.
+
+It also changed what "done" means. Before, done meant "the code is merged". Now a PR is not ready until it shows itself working and the reviewer has checked it against what the ticket actually asked for. That raised the bar without adding meetings.
+
+## What didn't change
+
+Judgment. The agent is good at following a well-written ticket and bad at noticing that the ticket is wrong. Product decisions, architecture trade-offs and "should we even build this?" still need a person. If anything, they need more attention now, because the cost of building the wrong thing quickly has gone down and the temptation to do it has gone up.
+
+## What I'd tell an engineering leader
+
+- **Start with one painful workflow, not a tool rollout.** Pick the place where context gets lost most often and wire the agent into that.
+- **Give the agent real context.** Tickets, errors and analytics beat clever prompts every time.
+- **Pair AI approvals with real ownership.** AI review removes the waiting; the engineer who ships the feature stays accountable for it in production, with health checks to prove it works.
+- **Measure before and after.** Decide what success looks like first, and drop anything that doesn't move it.
+
+The teams that get the most out of AI over the next few years won't be the ones with the best prompts. They'll be the ones that redesign their workflow so the agent can see what an engineer sees.
+
+*If you're experimenting with something similar, I'd like to hear what's working for you. Find me on LinkedIn or X.*

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Ph } from "@/components/Ph";
 
 export const metadata: Metadata = { title: "How I lead", description: "My operating manual, in six principles." };
 
@@ -40,7 +39,7 @@ export default function Lead() {
             <p className="k">Operating rhythm</p>
             <h2 className="ser" style={{ margin: "10px 0 20px", fontSize: 40, fontWeight: 400 }}>A normal week with me</h2>
             <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 10 }}>
-              <li>Weekly 1:1s about growth, not status <Ph>[confirm]</Ph></li>
+              <li>Clear tickets with acceptance criteria before work starts</li>
               <li>Written updates instead of status meetings</li>
               <li>RFC reviews with a decision date</li>
               <li>Demo-first PRs: every change shows itself working</li>
@@ -53,18 +52,11 @@ export default function Lead() {
             <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 10 }}>
               <li>Start with one painful workflow, not a tool rollout</li>
               <li>Agents get real context: tickets, errors, analytics</li>
-              <li>AI reviews against acceptance criteria; humans own the merge</li>
+              <li>AI reviews against acceptance criteria; engineers own their release end to end</li>
               <li>Measure before and after, and drop what doesn&apos;t help</li>
             </ul>
           </div>
         </div>
-      </section>
-      <section className="w section" style={{ maxWidth: 900, textAlign: "center", display: "flex", flexDirection: "column", gap: 16 }}>
-        <p className="k">In their words</p>
-        <blockquote className="ser" style={{ margin: 0, fontSize: "clamp(28px,3.4vw,38px)", lineHeight: 1.25, fontStyle: "italic" }}>
-          <Ph>“A quote from a teammate or manager about how you lead.”</Ph>
-        </blockquote>
-        <span className="muted">Name, role, company</span>
       </section>
     </>
   );

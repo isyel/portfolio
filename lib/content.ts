@@ -57,7 +57,9 @@ export function getAll(kind: Kind): Entry[] {
       } as Entry;
     })
     .filter((e) => site.showDrafts || !e.draft)
-    .sort((a, b) => (kind === "writing" ? b.date.localeCompare(a.date) : a.order - b.order));
+    .sort((a, b) =>
+      kind === "writing" ? b.date.localeCompare(a.date) || (a.number ?? "").localeCompare(b.number ?? "") : a.order - b.order
+    );
 }
 
 export function getOne(kind: Kind, slug: string) {

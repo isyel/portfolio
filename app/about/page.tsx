@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Ph } from "@/components/Ph";
 import { site } from "@/site.config";
+import { Portrait } from "@/components/Portrait";
 
 export const metadata: Metadata = { title: "About", description: "From founder to Staff Engineer." };
 
 const timeline: [string, string, React.ReactNode][] = [
-  ["2021 – now", "360dialog, Berlin (remote)", <>Senior FE Engineering Architect, moving to Staff <Ph>[title to confirm]</Ph></>],
+  ["2021 – now", "360dialog, Berlin (remote)", "Senior Frontend Engineering Architect, working at Staff level across teams"],
   ["2021 – 2024", "Innoloft, Aachen (contract)", "Frontend Developer: pipeline and forms tools for LoftOS"],
-  ["2019 – 2021", "Ecagon", <>Co-founder, led a team of 7 <Ph>[dates to confirm]</Ph></>],
+  ["2019 – 2020", "Ecagon Technologies", "Co-founder and technical lead, led a team of 7 across e-commerce, media and real estate products"],
 ];
 const topics = [
   "AI-native engineering teams",
@@ -37,7 +37,7 @@ export default function About() {
             <Link href="/how-i-lead" style={{ fontWeight: 500 }}>How I lead →</Link>
           </div>
         </div>
-        <div className="portrait" style={{ flex: "1 1 300px" }}>Portrait (black and white)</div>
+        <Portrait style={{ flex: "1 1 300px", maxWidth: 380 }} />
       </section>
 
       <section className="w section" style={{ display: "flex", flexWrap: "wrap", gap: 56 }}>

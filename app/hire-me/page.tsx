@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Ph } from "@/components/Ph";
 import { Newsletter } from "@/components/Newsletter";
 import { site } from "@/site.config";
 
@@ -8,17 +7,8 @@ export const metadata: Metadata = {
   description: "Open to remote Staff Engineer and Engineering Manager roles.",
 };
 
-function Testimonial() {
-  // TODO: replace with real quotes (name, role, company).
-  return (
-    <figure style={{ flex: "1 1 300px", margin: 0, borderTop: "1px solid var(--ink)", paddingTop: 20, display: "flex", flexDirection: "column", gap: 14 }}>
-      <blockquote className="ser" style={{ margin: 0, fontSize: 22, lineHeight: 1.35, fontStyle: "italic" }}>
-        <Ph>“Testimonial from a manager, peer or report: two or three sentences about impact.”</Ph>
-      </blockquote>
-      <figcaption className="muted" style={{ fontSize: 14 }}>Name, role, company</figcaption>
-    </figure>
-  );
-}
+// Add real quotes here as you collect them. The section stays hidden while this is empty.
+const testimonials: { quote: string; name: string; role: string }[] = [];
 
 export default function HireMe() {
   return (
@@ -39,26 +29,23 @@ export default function HireMe() {
           <p style={{ margin: 0, color: "var(--ink-2)" }}>
             Pick a time that suits you. We&apos;ll talk about your team, the problem you&apos;re hiring for, and whether I&apos;m the right fit.
           </p>
-          {site.calendly ? (
-            <a className="btn" href={site.calendly} style={{ alignSelf: "flex-start" }}>Choose a time</a>
-          ) : (
-            <p style={{ margin: 0 }}><Ph>[Add your Calendly link in site.config.ts]</Ph></p>
-          )}
+          <a className="btn" href={site.calendly} style={{ alignSelf: "flex-start" }}>Choose a time on Calendly</a>
+          <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+            Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
         </div>
         <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 24 }}>
           <div className="band" style={{ padding: 32, display: "flex", flexDirection: "column", gap: 12 }}>
             <p className="k">1-page CV</p>
             <span className="ser" style={{ fontSize: 26 }}>Staff Engineer edition</span>
-            <span style={{ fontSize: 14, color: "var(--rule)" }}>
-              Updated {site.cvUpdated || <Ph>[month]</Ph>}
-            </span>
+            {site.cvUpdated && <span style={{ fontSize: 14, color: "var(--rule)" }}>Updated {site.cvUpdated}</span>}
             <a className="btn btn-red" href={site.cv}>Download PDF</a>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             <p className="k">Elsewhere</p>
-            {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Ph>[hello@yourdomain.com]</Ph>}
+            <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={site.linkedin}>LinkedIn</a>
-            {site.xHandle ? <a href={`https://x.com/${site.xHandle}`}>X @{site.xHandle}</a> : <span>X <Ph>[@handle]</Ph></span>}
+            <a href={`https://x.com/${site.xHandle}`}>X @{site.xHandle}</a>
             <a href={site.github}>GitHub</a>
           </div>
         </div>
@@ -83,14 +70,19 @@ export default function HireMe() {
         </div>
       </section>
 
-      <section className="w section">
-        <h2 className="ser h2" style={{ marginBottom: 24 }}>What people I&apos;ve worked with say</h2>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 32 }}>
-          <Testimonial />
-          <Testimonial />
-          <Testimonial />
-        </div>
-      </section>
+      {testimonials.length > 0 && (
+        <section className="w section">
+          <h2 className="ser h2" style={{ marginBottom: 24 }}>What people I&apos;ve worked with say</h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 32 }}>
+            {testimonials.map((t) => (
+              <figure key={t.name} style={{ flex: "1 1 300px", margin: 0, borderTop: "1px solid var(--ink)", paddingTop: 20, display: "flex", flexDirection: "column", gap: 14 }}>
+                <blockquote className="ser" style={{ margin: 0, fontSize: 22, lineHeight: 1.35, fontStyle: "italic" }}>“{t.quote}”</blockquote>
+                <figcaption className="muted" style={{ fontSize: 14 }}>{t.name}, {t.role}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
       <Newsletter />
     </>
   );

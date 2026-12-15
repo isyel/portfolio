@@ -8,8 +8,6 @@ export const metadata: Metadata = { title: "Essays", description: "Notes on AI, 
 // Essays in the pipeline. Move each one into content/writing/ as an .mdx file when it's written.
 const upNext = [
   { cat: "AI & engineering", title: "AI code review against acceptance criteria", line: "What it catches, and what it misses." },
-  { cat: "Leadership", title: "The Staff Engineer's real job is making other teams faster", line: "On leverage, RFCs and leading without the title." },
-  { cat: "Product", title: "Onboarding is a revenue problem, not a UX problem", line: "What tripling completion taught me." },
   { cat: "Workflows", title: "Working for Berlin from Lagos", line: "The async habits that actually work." },
 ];
 

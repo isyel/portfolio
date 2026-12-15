@@ -1,34 +1,40 @@
 ---
 title: An AI-native engineering workflow with Claude Code
-summary: Wiring an AI agent into Jira, Bitbucket, Sentry, Mixpanel and Slack, with AI review against acceptance criteria.
+summary: I wired an AI agent into Jira, Bitbucket, Sentry, Mixpanel and Slack. PR output tripled and we went from two releases a week to three or more a day.
 company: 360dialog
 category: Developer productivity
-result: PR output [2x or 3x]
-role: Set up and led adoption
-team: Frontend team [confirm scope]
-year: "2026"
+result: 3x PR output · 3+ releases a day
+role: Designed and set up the workflow
+team: 360dialog frontend team
+year: ""
 order: 3
-draft: true
+draft: false
 ---
 
 ## 1. The problem
 
-[Where time was going: context-switching between tickets, errors and reviews?]
+A feature rarely slowed down because someone couldn't write the code. It slowed down in the gaps around the code: reading the ticket, finding the error in Sentry, writing the PR description, taking screenshots, waiting for a reviewer, then waiting for the next release train. We released twice a week, so a finished change could sit for days before it reached a customer.
 
 ## 2. My role
 
-I connected Claude Code to Jira, Bitbucket, Mixpanel, Sentry and Slack, set up AI PR review against Jira acceptance criteria, and wrote skills that record test demos, screenshots and PR descriptions.
+I connected Claude Code to Jira, Bitbucket, Mixpanel, Sentry and Slack, set up AI PR review and approval against Jira acceptance criteria, and wrote skills that record test demos, screenshots and PR descriptions. I also built a production health test skill that makes it quick to verify a change and its impact after release.
 
 ## 3. Decisions and trade-offs
 
-- **Humans own the merge.** The AI reviewer comments; people decide.
-- **Real context over clever prompts.** The agent reads the ticket, the error and the analytics before it writes code.
-- [What you chose not to automate, and why]
+- **Engineers own their release, end to end.** AI reviewers and approvals remove the wait for a reviewer, so each engineer takes their feature from ticket to production deployment and is accountable for it.
+- **Real context over clever prompts.** The agent reads the ticket, the error and the analytics before it writes code, so its output matches what was actually asked for.
+- **Proof on every PR.** Recorded demos and screenshots mean a change shows itself working before anyone reads the diff.
+- **Verify in production, not just in review.** The production health skill checks each release and its impact, which is what makes several releases a day safe.
 
 ## 4. Team and stakeholders
 
-[Who adopted it, and who you had to convince]
+Built for the 360dialog frontend team. The workflow plugs into the tools the wider company already uses, Jira, Bitbucket and Slack, so nobody had to adopt a new process to benefit from it.
 
 ## 5. The outcome
 
-PR output went up [2x or 3x: confirm and say what you measured]. Release-candidate and production health checks now post to Slack automatically.
+<Stats>
+  <Stat value="3×" label="PR output since we introduced AI" />
+  <Stat value="3+/day" label="releases, up from twice a week" />
+</Stats>
+
+Everyone now owns their feature from start to production deployment. Release-candidate and production health checks post to Slack automatically, so verifying a change and its impact is quick and routine.

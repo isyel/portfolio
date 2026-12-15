@@ -1,0 +1,60 @@
+---
+title: Onboarding is a revenue problem, not a UX problem
+summary: Our onboarding completion was 11%. Fixing it tripled completion and helped grow revenue from $500K to $1.4M year on year. Here's why I stopped treating it as a design task.
+category: Product
+number: No. 02
+date: "2026-12-15"
+draft: false
+---
+
+When a company says "our onboarding needs work", it usually means "our onboarding screens need a refresh". A designer gets a ticket, the flow gets a new coat of paint, and six months later the numbers look the same.
+
+At 360dialog, direct clients make up 70% of total revenue. When I looked at how they got started, only 11% of the people who began onboarding finished it. Partners needed about two hours of hands-on guidance from a dedicated person to get set up. That is not a design problem. That is a revenue leak with a design-shaped symptom.
+
+## Every drop-off was already paid for
+
+The uncomfortable thing about onboarding is that by the time someone starts it, you have already spent the money to get them there. Marketing, sales and partnerships have done their job. If 89 out of 100 people then fall out of the funnel, you are not losing visitors. You are losing customers who already said yes.
+
+Framing it that way changed the conversation. It stopped being "can we polish these screens?" and became "what is it costing us every month that this is broken?" That question gets engineering time, product attention and leadership support in a way that a UX ticket never will.
+
+## The real problem was the hand-offs
+
+When we looked closely, it wasn't one bad screen. Setup was spread across steps that a new partner couldn't get through on their own, which is exactly why it took a dedicated person and about two hours. Every step that needed a human to explain it was a place where people without that human gave up.
+
+So the fix couldn't be another round of polish on individual steps. It had to turn setup into one guided path that anyone could finish alone. I wrote that up as an RFC, Integrated Onboarding, so the frontend, backend and product teams could agree on one plan before anyone wrote code. We built the first version in a single quarter.
+
+## Ship it in stages, and be honest about the first stage
+
+We didn't get it right in one go, and I think that's the most useful part of the story.
+
+The first version was a separate onboarding app. Partners went through it, then got redirected into the main hub. It was the fastest way to get the new flow in front of real users, and it proved the idea worked. But the jump from one app to another added its own friction. After three to six months we moved onboarding into the hub itself.
+
+That's a trade-off I'd make again. Shipping the standalone app first gave us evidence quickly. Folding it in later gave us the better experience. Trying to build the perfect integrated version from day one would have delayed everything and taught us less.
+
+## Make onboarding test the whole product
+
+The redesigned flow starts with a Getting Started page. A new partner completes everything in one place: choosing billing terms, adding a payment method, setting up partner details and creating a first channel.
+
+That last step matters more than it looks. By the end of onboarding, the partner hasn't just filled in forms. They have used the core of the product end to end. Onboarding stopped being a gate in front of the product and became the first real use of it.
+
+## What happened
+
+<Stats>
+  <Stat value="11% → 34%" label="onboarding completion" />
+  <Stat value="10 min" label="to self-onboard, down from about 2 hours of guided setup" />
+</Stats>
+
+Completion more than tripled. Partners who used to need a dedicated person now set themselves up in about ten minutes. And year on year, revenue grew from $500K to $1.4M after the redesigned app launched. Onboarding wasn't the only thing that changed in that period, but it was the front door to all of it.
+
+## What's still not right
+
+One part still feels clunky. To onboard a channel, a partner is signed in to their client account in a small pop-up window. It's automatic, but it's a separate session, and it feels like one. The better experience is to do it in the same session, but today only client accounts can onboard a channel, so the fix needs a change to the account model, not the UI.
+
+That's the pattern I keep seeing. The hardest onboarding problems are rarely about screens. They're about permissions, data models and the boundaries between teams. Which is exactly why they need engineering leadership, not just a design refresh.
+
+## If you're looking at your own onboarding
+
+- **Put a revenue number on the drop-off.** It changes who cares and how much time you get.
+- **Look for the steps that need a human to explain them.** Each one is where self-serve users quietly give up.
+- **Ship a rough version early, then fold it in.** Evidence beats a perfect plan.
+- **Make the last step real use of the product.** Onboarding should end with the customer getting value, not a confirmation page.

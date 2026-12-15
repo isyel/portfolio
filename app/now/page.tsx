@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Ph } from "@/components/Ph";
 
 export const metadata: Metadata = { title: "Now", description: "What I'm focused on right now." };
 
@@ -12,8 +11,7 @@ export default function Now() {
     ["Work", "Moving into a Staff Engineer scope at 360dialog: cross-team RFCs, the shared component library, and our AI-assisted delivery workflow."],
     ["Building", "This site, rebuilt around case studies and essays. Next: an agent that turns my week's work into draft posts."],
     ["Writing", <>An essay every other week on AI-native engineering. <Link href="/writing">Read the latest</Link>.</>],
-    ["Creating", <>A small Lagos-inspired exploration game, and an AI animation studio with my co-founder. <Ph>[keep or remove]</Ph></>],
-    ["Reading", <Ph>[What you are reading or studying this month]</Ph>],
+    ["Creating", <>A small Lagos-inspired exploration game, and an AI animation studio with my co-founder.</>],
     ["Open to", <>Remote Staff Engineer and Engineering Manager roles. <Link href="/hire-me">Let&apos;s talk</Link>.</>],
   ];
   return (

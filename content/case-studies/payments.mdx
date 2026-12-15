@@ -1,32 +1,34 @@
 ---
 title: "Making billing boring: payments that just work"
-summary: Failed invoices and refund requests were eating support time and trust. I rebuilt the payment flows so they simply work.
+summary: Stripe couldn't bend to 360dialog's billing, so month-end invoicing was a hassle and refunds piled up. I built the Adyen payments frontend that now runs across four apps.
 company: 360dialog
 category: Payments and reliability
 result: 97% success · refunds 12% → under 2%
-role: Frontend architect and tech lead
-team: "[confirm]"
-year: ""
+role: Owned the Adyen payments frontend
+team: PBS, Hub backend and Frontend
+year: "2024, extended through 2026"
 order: 2
-draft: true
+draft: false
 ---
+
 
 ## 1. The problem
 
-[What was breaking: failed invoices, confusing funding flow, refund requests. Who felt it?]
+Everyone felt it: clients, partners and the company. Stripe didn't allow the customisation 360dialog's billing needed, so invoicing at the end of each month was a hassle. Refund requests piled up, and each one had to be passed back to Stripe to fulfil.
 
 ## 2. My role
 
-[What you owned end to end.]
+I owned the frontend for the Adyen payment flow. It could not be a one-off screen: the same payments module had to work in three different apps, the client hub, the partner hub and the web management app.
 
 ## 3. Decisions and trade-offs
 
-- [Decision 1 and what you gave up]
-- [Decision 2]
+- **Build one reusable payments module, not three.** More design work upfront, but every app gets the same tested flow. The 360pilot app adopted it too, and when we moved to a monorepo the module moved with us. It now runs in four apps and is still in use.
+- **Make it modular, so each part can run on its own.** Setting initial billing terms, paying for a channel and adding a payment method are separate pieces that can be triggered individually. That is what lets one module serve partners, clients and channel payments inside the onboarding flow.
+- **One service behind two providers.** We recently moved Stripe and Adyen behind a single payments service, so there is one reliable path to maintain instead of two.
 
 ## 4. Team and stakeholders
 
-[Teams involved: Billing, Finance, Support?]
+The PBS team, the Hub backend team and Frontend. The first version went live in 2024 and the work has kept growing since: partner payment plans for their own clients, EBANX for Brazilian customers paying with Pix and Boleto, and payment card management in 2025, then the move into the new monorepo app in 2026.
 
 ## 5. The outcome
 
@@ -35,4 +37,4 @@ draft: true
   <Stat value="<2%" label="refund rate, down from 12%" />
 </Stats>
 
-About [65% or 99%: confirm] of partners adopted the new flow, and payment delays fell 70% year on year.
+99% of partners moved to the new Adyen payment flow, with under 1% left on the legacy Stripe setup, and payment delays fell 70% year on year. Because billing is now set up properly for partners, clients and special cases like EBANX, refunds are rare, and when one is needed we handle it ourselves instead of passing it to a provider.

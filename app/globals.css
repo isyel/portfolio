@@ -65,6 +65,10 @@ img { max-width: 100%; height: auto; }
 
 /* pictures */
 .picture-slot { width: 100%; aspect-ratio: 16 / 7; background: var(--sand); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; margin: 8px 0; }
+.portrait-img { aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(1); width: 100%; }
+.monogram { aspect-ratio: 3 / 4; background: var(--ink); color: var(--paper); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+.monogram .k { color: var(--red-soft); }
+.monogram-letters { font-size: clamp(96px, 12vw, 160px); line-height: 0.9; font-style: italic; }
 .portrait { aspect-ratio: 3 / 4; background: var(--sand); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; filter: grayscale(1); }
 
 /* stats strip */
@@ -130,6 +134,9 @@ img { max-width: 100%; height: auto; }
 .news-form { flex: 1 1 380px; display: flex; flex-wrap: wrap; }
 .news-form input { flex: 1 1 220px; min-height: 52px; border: 0; padding: 0 18px; font-size: 16px; font-family: inherit; background: var(--paper-2); color: var(--ink); }
 .news-form button { min-height: 52px; padding: 0 24px; border: 0; background: var(--ink); color: var(--paper-2); font-size: 16px; font-family: inherit; cursor: pointer; }
+.news-follow { flex: 1 1 380px; display: flex; flex-wrap: wrap; gap: 12px; }
+.news-follow a { min-height: 52px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--paper-2); color: var(--ink); text-decoration: none; font-weight: 500; }
+.news-follow a:hover { background: var(--ink); color: var(--paper-2); }
 .news-form button:hover { background: #000; }
 
 /* footer */

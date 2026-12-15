@@ -35,7 +35,7 @@ export default async function CaseStudy({ params }: Props) {
         <aside className="cs-aside">
           <div><p className="k" style={{ fontSize: 11 }}>Role</p><p><Rich text={c.role} /></p></div>
           <div><p className="k" style={{ fontSize: 11 }}>Team</p><p><Rich text={c.team} /></p></div>
-          <div><p className="k" style={{ fontSize: 11 }}>Year</p><p>{c.year || <span className="ph">[confirm]</span>}</p></div>
+          {c.year && <div><p className="k" style={{ fontSize: 11 }}>Timeline</p><p>{c.year}</p></div>}
           <div><p className="k" style={{ fontSize: 11 }}>Outcome</p><p><Rich text={c.result} /></p></div>
         </aside>
         <article className="cs-body prose dropcap">

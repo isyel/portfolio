@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAll, roman } from "@/lib/content";
 import { Rich } from "@/components/Ph";
 import { Newsletter } from "@/components/Newsletter";
+import { Portrait } from "@/components/Portrait";
 
 export default function Home() {
   const essays = getAll("writing");
@@ -24,8 +25,7 @@ export default function Home() {
             <Link href="/case-studies" style={{ fontWeight: 500 }}>See the case studies →</Link>
           </div>
         </div>
-        {/* TODO: replace with <Image src="/portrait.jpg" .../> */}
-        <div className="portrait" style={{ flex: "1 1 280px" }}>Portrait (black and white)</div>
+        <Portrait style={{ flex: "1 1 280px", maxWidth: 360 }} />
       </section>
 
       <section className="w" style={{ marginTop: 80 }}>

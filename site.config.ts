@@ -14,7 +14,7 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/israel-chukwuemeka/",
   github: "https://github.com/isyel",
   cv: "/cv.pdf", // TODO: replace public/cv.pdf with the new 1-page Staff CV
-  cvUpdated: "", // e.g. "December 2026". Hidden when empty.
+  cvUpdated: "December 2026", // e.g. "December 2026". Hidden when empty.
   // Put a photo in public/ (e.g. public/portrait.jpg) and set its path here. Until then a monogram card shows.
   portrait: "",
   location: "Lagos, Nigeria",

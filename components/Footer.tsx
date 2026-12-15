@@ -5,8 +5,9 @@ export function Footer() {
   return (
     <footer className="w footer">
       <div className="footer-inner">
-        <span className="ser" style={{ fontSize: 20, color: "var(--ink)" }}>
-          Israel Chukwuemeka.
+        <span className="logo logo-sm">
+          <span className="ser logo-first">Israel</span>
+          <span className="logo-last">Chukwuemeka</span>
         </span>
         <span className="footer-links">
           <a href={site.linkedin}>LinkedIn</a>

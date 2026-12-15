@@ -38,9 +38,15 @@ img { max-width: 100%; height: auto; }
 
 /* masthead */
 .masthead { padding-top: 28px; }
-.masthead-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 16px; }
-.logo { font-size: 30px; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.masthead-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 16px; }
+/* logo: "The Signature" */
+.logo { display: inline-flex; flex-direction: column; line-height: 1; color: var(--ink); text-decoration: none; }
 .logo:hover { color: var(--ink); }
+.logo:hover .logo-first { color: var(--red); }
+.logo-first { font-style: italic; font-weight: 400; font-size: 40px; letter-spacing: -0.02em; transition: color .15s; }
+.logo-last { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; color: var(--red); margin-top: 4px; }
+.logo-sm .logo-first { font-size: 26px; }
+.logo-sm .logo-last { font-size: 9px; }
 .nav { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
 .nav a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 10px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a.active { color: var(--red); }
@@ -141,7 +147,7 @@ img { max-width: 100%; height: auto; }
 
 /* footer */
 .footer { margin-top: 100px; padding-bottom: 48px; }
-.footer-inner { border-top: 2px solid var(--ink); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+.footer-inner { border-top: 2px solid var(--ink); padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
 
 /* misc */

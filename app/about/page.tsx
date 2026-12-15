@@ -33,7 +33,7 @@ export default function About() {
             Based in Nigeria, working remotely across Europe since 2021.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center" }}>
-            <a className="btn" href={site.cv}>Download the 1-page CV</a>
+            <a className="btn" href={site.cv}>Download my CV</a>
             <Link href="/how-i-lead" style={{ fontWeight: 500 }}>How I lead →</Link>
           </div>
         </div>

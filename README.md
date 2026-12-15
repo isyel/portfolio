@@ -42,5 +42,5 @@ Body in Markdown. You can use <Pullquote>, <Stats>/<Stat> and <Ph> for placehold
 
 - Fill the TODOs in `site.config.ts` (domain, email, Calendly, X handle, newsletter form action).
 - Search for `<Ph>` and `[` placeholders in `content/` and `app/` and replace them with confirmed facts.
-- Replace `public/cv.pdf` with the new 1-page CV, and add a portrait.
+- Add a portrait. (To update the CV, replace `public/cv.pdf` and `cvUpdated` in `site.config.ts`.)
 - Set `showDrafts: false` to hide drafts.

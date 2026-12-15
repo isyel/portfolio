@@ -13,7 +13,7 @@ export const site = {
   xHandle: "isyelchukwu",
   linkedin: "https://www.linkedin.com/in/israel-chukwuemeka/",
   github: "https://github.com/isyel",
-  cv: "/cv.pdf", // TODO: replace public/cv.pdf with the new 1-page Staff CV
+  cv: "/cv.pdf", // replace public/cv.pdf to update the CV
   cvUpdated: "December 2026", // e.g. "December 2026". Hidden when empty.
   // Put a photo in public/ (e.g. public/portrait.jpg) and set its path here. Until then a monogram card shows.
   portrait: "",

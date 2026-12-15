@@ -36,8 +36,8 @@ export default function HireMe() {
         </div>
         <div style={{ flex: "1 1 300px", display: "flex", flexDirection: "column", gap: 24 }}>
           <div className="band" style={{ padding: 32, display: "flex", flexDirection: "column", gap: 12 }}>
-            <p className="k">1-page CV</p>
-            <span className="ser" style={{ fontSize: 26 }}>Staff Engineer edition</span>
+            <p className="k">CV</p>
+            <span className="ser" style={{ fontSize: 26 }}>Frontend &amp; Platform Architect, Staff track</span>
             {site.cvUpdated && <span style={{ fontSize: 14, color: "var(--rule)" }}>Updated {site.cvUpdated}</span>}
             <a className="btn btn-red" href={site.cv}>Download PDF</a>
           </div>

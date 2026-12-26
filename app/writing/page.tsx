@@ -6,10 +6,8 @@ import { Newsletter } from "@/components/Newsletter";
 export const metadata: Metadata = { title: "Essays", description: "Notes on AI, emerging tech and better ways to build." };
 
 // Essays in the pipeline. Move each one into content/writing/ as an .mdx file when it's written.
-const upNext = [
-  { cat: "AI & engineering", title: "AI code review against acceptance criteria", line: "What it catches, and what it misses." },
-  { cat: "Workflows", title: "Working for Berlin from Lagos", line: "The async habits that actually work." },
-];
+// The "Coming up" section stays hidden while this is empty.
+const upNext: { cat: string; title: string; line: string }[] = [];
 
 export default function Writing() {
   const essays = getAll("writing");
@@ -27,7 +25,7 @@ export default function Writing() {
           <Link href={`/writing/${featured.slug}`} className="feature">
             <div className="feature-art" style={{ minHeight: 300 }}>
               <span className="k" style={{ color: "var(--paper)" }}>{featured.number} · Featured</span>
-              <span className="ser">Agent<br />in the loop.</span>
+              <span className="ser">{featured.art.map((line) => <span key={line} style={{ display: "block" }}>{line}</span>)}</span>
             </div>
             <div style={{ flex: "1 1 440px", display: "flex", flexDirection: "column", gap: 14, justifyContent: "center" }}>
               <span className="k red">{featured.category} · {featured.readingTime}{featured.draft && <span className="badge">Draft</span>}</span>
@@ -51,18 +49,20 @@ export default function Writing() {
         </section>
       )}
 
-      <section className="w section">
-        <h2 className="ser h2" style={{ marginBottom: 24 }}>Coming up</h2>
-        <div className="essay-grid">
-          {upNext.map((e) => (
-            <div key={e.title} className="essay-card">
-              <span className="k red">{e.cat}</span>
-              <span className="ser" style={{ fontSize: 26, lineHeight: 1.15 }}>{e.title}</span>
-              <span className="muted" style={{ fontSize: 15 }}>{e.line}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      {upNext.length > 0 && (
+        <section className="w section">
+          <h2 className="ser h2" style={{ marginBottom: 24 }}>Coming up</h2>
+          <div className="essay-grid">
+            {upNext.map((e) => (
+              <div key={e.title} className="essay-card">
+                <span className="k red">{e.cat}</span>
+                <span className="ser" style={{ fontSize: 26, lineHeight: 1.15 }}>{e.title}</span>
+                <span className="muted" style={{ fontSize: 15 }}>{e.line}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <Newsletter />
     </>
   );

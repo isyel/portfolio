@@ -33,6 +33,7 @@ category: AI & engineering
 number: No. 02
 date: "2027-01-04"
 draft: false
+art: ["Big words for", "the featured card."]
 ---
 
 Body in Markdown. You can use <Pullquote>, <Stats>/<Stat> and <Ph> for placeholders.

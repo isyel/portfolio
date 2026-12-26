@@ -45,7 +45,7 @@ export default function Home() {
           <Link href={`/writing/${featured.slug}`} className="feature">
             <div className="feature-art">
               <span className="k" style={{ color: "var(--paper)" }}>Featured essay</span>
-              <span className="ser">Agent<br />in the loop.</span>
+              <span className="ser">{featured.art.map((line) => <span key={line} style={{ display: "block" }}>{line}</span>)}</span>
             </div>
             <div style={{ flex: "1 1 440px", display: "flex", flexDirection: "column", gap: 14, justifyContent: "center" }}>
               <span className="k red">{featured.category} · {featured.readingTime}{featured.draft && <span className="badge">Draft</span>}</span>

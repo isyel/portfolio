@@ -1,0 +1,75 @@
+---
+title: AI code review against acceptance criteria
+summary: An AI reviewer checks our pull requests against what the ticket asked for. Here's what that catches, what it misses, and why the ticket now matters more than the prompt.
+category: AI & engineering
+number: No. 04
+date: "2026-12-19"
+draft: false
+art: ["Read the", "ticket first."]
+---
+
+Ask an AI to "review this code" and you'll get a review. It will suggest a clearer name, question an edge case and point out a missing test. Some of it will be useful. But it will be answering a question nobody asked, because the most important question in a review isn't "is this good code?" It's "is this what we agreed to build?"
+
+An AI can only answer that if it knows what you agreed. So in the workflow I set up at 360dialog, the reviewer starts from the Jira ticket. It takes the acceptance criteria, the short list of things that must be true for the work to count as finished, and checks the pull request against them one by one. It flags what is missing and approves when the criteria are met.
+
+I described the whole workflow in [my last essay](/writing/claude-code-workflow). This one is about the review step, because it's the part that changes how a team thinks.
+
+## Why the ticket is the right yardstick
+
+A general review has no finish line. There is always another suggestion to make, and a tool that always has another suggestion soon gets ignored.
+
+Acceptance criteria give the review an end. Each one is either met, not met or unclear. The engineer knows what to fix, and the comments are about the work rather than about taste.
+
+It also covers a job people find hard to do well. Holding a ticket in one hand and a long list of code changes in the other, then checking every line of one against the other, is slow and repetitive. It's easy to read the code carefully and forget to go back to the ticket. A machine doesn't get bored of going back to the ticket.
+
+## What it catches
+
+**The forgotten criterion.** A ticket has five requirements and the pull request covers four. The code that's there looks fine, so nothing seems wrong. Reviewers are good at judging what's in front of them and much worse at noticing what isn't. Checking against a list turns an absence into something visible.
+
+**The half-met criterion.** Say the ticket asks for an error message when a payment fails, and the change handles a declined card but not a lost connection. Compared with the exact wording, the gap is easier to see.
+
+**The quiet extra.** The opposite problem: a change that does something the ticket never mentioned. It may be a good idea. It should still be a decision, not a surprise.
+
+**The vague ticket.** This is the most useful one. If a criterion says "the page should load quickly", no reviewer can tell you whether it was met. When a check can't be answered, the problem is usually in the ticket, and it's better to find that out before release than after.
+
+## What it misses
+
+**The wrong ticket.** An AI reviewer will confirm that you built exactly what was asked, even when what was asked is a mistake. It checks the work against the plan. It doesn't check the plan.
+
+**Anything nobody wrote down.** The promise made to a customer on a call, the reason a strange-looking rule exists, the other team about to change the same screen. If it isn't in the ticket or the code, the reviewer can't weigh it.
+
+**Whether it feels right.** A flow can satisfy every criterion and still be confusing. You learn that by using it, which is why every pull request in our workflow also carries a recorded demo and screenshots.
+
+**What happens after release.** A review reads code. It can't tell you how the change behaves in production. That's a different job, so we gave it to a different tool: health checks that run sign-up and onboarding end to end, before and after each release.
+
+<Pullquote>“An AI reviewer checks the work against the plan. Someone still has to check the plan.”</Pullquote>
+
+## Approval is not accountability
+
+Our AI reviewer doesn't only comment. It can approve. That is the part that makes people nervous, and it should make them think.
+
+It works because approval and accountability are separate things. The approval says the change matches the ticket. The accountability stays with the engineer who built it, from the first commit to production. Nobody gets to say "the AI approved it" when something breaks.
+
+If your team would treat an AI approval as permission to stop thinking, don't turn approvals on yet. Start with comments only, and fix the ownership question first.
+
+## The skill that matters now is writing the ticket
+
+Once a machine checks work against the criteria, the quality of the criteria sets the quality of the review. Compare these two:
+
+- "Users can update their payment method easily."
+- "A user can replace a saved card. If the new card is declined, the old card stays active and the user sees why."
+
+The first is a wish. The second can be checked by a person, a test or an AI, and it answers a question the engineer would otherwise have had to ask halfway through the work.
+
+Writing the second kind is not a technical skill. It's clear thinking about what you want, and it belongs to product managers, designers and leads as much as to engineers.
+
+## How to try it
+
+- **Fix the tickets before you add the tool.** Take your next five and ask whether a stranger could tell if each criterion was met.
+- **Ask for a verdict on each criterion.** Met, not met or unclear, with the place in the code that shows it.
+- **Begin with comments, then earn approvals.** Compare the AI's verdicts with your own until you know where to trust it.
+- **Keep people on the questions it can't answer.** Is this the right thing to build? Does it feel right to use?
+
+You can use the same idea outside software. Before you ask an AI to check a proposal, a report or a plan, write down what "finished" means and have it check against that. "Is this good?" gets you an opinion. "Does this do these five things?" gets you an answer.
+
+*What does your AI reviewer catch, and what has it missed? Tell me on LinkedIn or X.*

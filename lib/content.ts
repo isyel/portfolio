@@ -23,6 +23,7 @@ export type Entry = {
   number?: string;
   readingTime?: string;
   pullquote?: string;
+  art: string[]; // big lines on the featured card, one string per line
   body: string;
 };
 
@@ -53,6 +54,7 @@ export function getAll(kind: Kind): Entry[] {
         number: data.number,
         readingTime: data.readingTime ?? `${Math.max(1, Math.round(words / 220))} min`,
         pullquote: data.pullquote,
+        art: data.art ?? [data.category ?? ""],
         body: content,
       } as Entry;
     })

@@ -1,0 +1,82 @@
+---
+title: How to use AI as a software engineer, and the mistakes to skip
+summary: Where AI helps at each stage of a piece of work, how much to hand over, and seven mistakes that catch people in their first months with it.
+category: AI & engineering
+number: No. 06
+date: "2027-01-01"
+draft: false
+art: ["Delegate,", "then check."]
+---
+
+In early 2025, a research group called METR ran an experiment with 16 experienced open-source developers. They worked through 246 real tasks, some with AI tools and some without. Beforehand, the developers expected AI to make them 24% faster. Afterwards, they believed it had made them 20% faster. [The measurements said they had been 19% slower.](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
+
+The tools have improved a lot since then. [METR's 2026 follow-up](https://metr.org/blog/2026-02-24-uplift-update/) says developers are probably faster with AI now, though it calls its own new data weak. The part I keep coming back to is the gap between how fast the work felt and how long it took. If you're starting with AI, you can't rely on that feeling to tell you whether you're using it well.
+
+At 360dialog, our frontend team works with AI every day, and I've written about [how I connected it to our tools](/writing/claude-code-workflow). This essay is for the step before that: one engineer, one assistant and an ordinary piece of work.
+
+## Where AI fits in a normal piece of work
+
+**Understanding the problem.** Before you ask for any code, ask questions. How does this part of the system work? Where else is this function used? What does this ticket leave unclear? You can check the answers against the code in front of you, so this is a safe place to begin, and it improves everything that follows.
+
+**Planning.** Ask for a plan before you ask for a change: which files it would touch, in what order, and what could break. Read it and correct it. Fixing a wrong assumption in a plan takes one sentence. Fixing the same assumption after it has spread across twelve files can take the afternoon.
+
+**Building.** Work in pieces small enough to read properly. If you find yourself scrolling through a change instead of reading it, the piece was too big.
+
+**Testing.** Decide what needs testing yourself, then let AI write the tests. You know that customers double-click the pay button. The assistant only knows if you tell it.
+
+**Reviewing.** Read your own changes before anyone else does, as if a colleague had written them. Then ask AI to look for problems, ideally in a new conversation that hasn't already talked itself into the solution.
+
+**Explaining.** Descriptions, release notes and demos are the jobs people skip when they're busy. At 360dialog, AI skills write our pull request descriptions, record a test demo and take the screenshots. It's a good early win, because the work is tedious and a mistake is easy to spot.
+
+## How much to hand over
+
+I'd ask two questions about any task. How easily can I check the result? And what does it cost if it's wrong?
+
+- **Easy to check, cheap to get wrong:** hand it over. Renaming something across a project, a first draft of documentation, a throwaway script.
+- **Easy to check, expensive to get wrong:** let AI draft it, and test it hard. A change to a form that customers pay through belongs here.
+- **Hard to check, cheap to get wrong:** use it to explore. Rough prototypes and comparisons of two approaches are good examples.
+- **Hard to check, expensive to get wrong:** you lead. Security rules, moving customer data and decisions you'll live with for years. Use AI to question your thinking, and make the decision yourself.
+
+Other developers seem to draw a similar line. In Stack Overflow's 2026 survey, [nearly half said they trust AI output when they can verify it easily, and only 6.6% would trust it for important decisions](https://itbrief.com.au/story/stack-overflow-survey-shows-developers-trust-ai-with-caveats).
+
+<Pullquote>“How easily can I check it, and what does it cost if it's wrong?”</Pullquote>
+
+## The mistakes people make at the start
+
+**1. Starting with the hardest thing on the list.** It's tempting to test AI on the problem that has beaten you for a week. If it fails, you decide the tool is useless. If it seems to succeed, you have a large answer you can't judge. Start with work you could do yourself, because that's how you learn what its good and bad answers look like.
+
+**2. Asking for a result without giving the context.** Compare these two requests:
+
+- "Add validation to the sign-up form."
+- "Add validation to the sign-up form. Follow the pattern in the login form. Show errors under each field, keep what the user typed, and don't add a new library. Tell me if anything here is unclear before you start."
+
+The second takes another minute to write. Without it, the assistant fills each gap with a guess, and you find the guesses one at a time.
+
+**3. Accepting code you can't explain.** Anthropic, the company behind Claude, [tested this with 52 mostly junior engineers](https://www.anthropic.com/research/AI-assistance-coding-skills) learning an unfamiliar library. Those who used AI averaged 50% on a quiz afterwards. Those who coded by hand averaged 67%. The AI group finished about two minutes sooner, a difference too small to be statistically meaningful.
+
+How people used it seemed to matter. Those who handed over the work tended to score poorly. Those who asked about concepts, or asked for explanations along with the code, tended to do much better. These were small groups, so treat that as a clue rather than proof.
+
+My rule would be simple: if you couldn't explain a change to a teammate, it isn't ready to merge.
+
+**4. Arguing with a conversation that has gone wrong.** The first answer is off. You correct it, and the next one breaks something else. Ten messages later you're still going, because you've already put so much in. Stop and start a new conversation, and open it with what you've learned: what you want, what was tried and why it failed. If a second attempt goes the same way, do that part by hand.
+
+**5. Letting it mark its own homework.** If AI misunderstands a requirement and then writes both the code and the tests, the tests will agree with the misunderstanding. Everything passes and the feature is still wrong. Write down the expected behaviour before the code exists, and use the finished thing yourself at least once.
+
+**6. Pasting in things that shouldn't leave the building.** Passwords, access keys, customer records and contracts end up in chat windows because someone was in a hurry. Don't wait for a policy to stop you, because there may not be one. In the same Stack Overflow survey, only 24% said their employer had published approved tools or formal AI guidance. Ask what's allowed, and use made-up data in the meantime.
+
+**7. Counting output as progress.** AI makes it easy to produce more code, and more code feels like a better week. Google's 2025 DORA research found that [AI adoption went with faster software delivery, and also with less stable delivery](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report). Watch what happens after the code is written too: how long work takes to reach customers, how often it comes back, and how much of it you have to redo.
+
+## A first month that works
+
+- **Week one: only ask questions.** Use AI to understand code and tickets. Don't let it write anything yet.
+- **Week two: give it the dull work.** Descriptions, documentation, and tests for cases you've chosen.
+- **Week three: build one small feature together.** Plan first, then small pieces, and read every line.
+- **Week four: look at the evidence.** Compare a few tasks done with AI and a few done without. Note the time, the rework and the bugs. Keep what helped and drop what didn't.
+
+When an instruction works well, save it where your team can use it. One engineer's good habit is useful. A habit the whole team can repeat is worth much more.
+
+If you lead a team, the most helpful thing you can do is make this learning safe. Say which tools are allowed, share your own failed attempts, and don't reward people for the amount of code they produce.
+
+AI will keep getting better at writing code. Knowing what to ask for, noticing when the answer is wrong and taking responsibility for what ships will still be your job. Those are the skills to practise while you learn the tool.
+
+*What mistake did you make when you started using AI at work? Tell me on LinkedIn or X.*

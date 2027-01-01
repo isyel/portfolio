@@ -2,8 +2,8 @@
 // Anything marked TODO shows as a highlighted placeholder on the site until you fill it in.
 export const site = {
   name: "Israel Chukwuemeka",
-  // TODO: set once you pick a domain. Used for SEO, the sitemap and the RSS feed.
-  url: "https://isyel-portfolio.vercel.app",
+  // Used for SEO, the sitemap and the RSS feed.
+  url: "https://israelchukwuemeka.com",
   tagline: "Notes on AI, emerging tech and better ways to build",
   description:
     "Israel Chukwuemeka is a Staff Engineer and engineering leader writing about AI-native teams, emerging tech and better ways to work.",
